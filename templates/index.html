@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <title>TermsLens</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+
+<body>
+
+  <h1>TermsLens</h1>
+  <p class="subtitle">Paste any Terms and Conditions and we will break it down for you</p>
+
+  {% if error %}
+    <div class="error-box">{{ error }}</div>
+  {% endif %}
+
+  <form action="/analyze" method="POST">
+
+    <label>Paste your Terms and Conditions here:</label>
+    <br><br>
+
+    <textarea
+      name="terms_text"
+      placeholder="Paste the terms from Spotify, Instagram, any website..."
+    ></textarea>
+
+    <br>
+
+    <button type="submit">Analyze</button>
+
+  </form>
+
+</body>
+</html>
